@@ -1,0 +1,28 @@
+{% extends "vault/base.html" %}
+{% block title %}Update Artifact{% endblock %}
+{% block content %}
+<section class="form-card">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Edit Artifact</p>
+            <h1 class="page-title">Update artifact details</h1>
+            <p class="text-muted">Modify the artifact information and save the latest details.</p>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <label>Name</label>
+        <input type="text" name="name" value="{{ artifact.name }}" required>
+        <label>Description</label>
+        <textarea name="description" required>{{ artifact.description }}</textarea>
+        <label>Origin</label>
+        <input type="text" name="origin" value="{{ artifact.origin }}" required>
+        <label>Discovered At</label>
+        <input type="date" name="discovered_at" value="{{ artifact.discovered_at|date:'Y-m-d' }}" required>
+        <button type="submit" class="btn">Update Artifact</button>
+    </form>
+    <div class="actions" style="margin-top:1rem;">
+        <a href="{% url 'artifact_detail' artifact.pk %}" class="btn btn-ghost">← Back to Artifact</a>
+    </div>
+</section>
+{% endblock %}

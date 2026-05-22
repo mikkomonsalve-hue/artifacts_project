@@ -1,0 +1,38 @@
+{% extends "vault/base.html" %}
+{% block title %}Artifact Detail{% endblock %}
+{% block content %}
+<section class="section-card">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Artifact Detail</p>
+            <h1 class="page-title">{{ artifact.name }}</h1>
+            <p class="text-muted">Review the full artifact profile, including power, rarity, and discovery details.</p>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-row">
+            <div>
+                <p><strong>Origin:</strong> {{ artifact.origin }}</p>
+                <p><strong>Discovered At:</strong> {{ artifact.discovered_at }}</p>
+                <p><strong>Rarity:</strong> {{ artifact.rarity }}</p>
+            </div>
+            <div>
+                <p><strong>Power:</strong> {{ artifact.power }}</p>
+                <p><strong>Code:</strong> {{ artifact.code }}</p>
+                <p><strong>ID:</strong> {{ artifact.id }}</p>
+            </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+            <p><strong>Description:</strong></p>
+            <p class="text-muted">{{ artifact.description }}</p>
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'artifact_update' artifact.pk %}" class="btn">Update</a>
+            <a href="{% url 'artifact_delete' artifact.pk %}" class="btn btn-ghost">Delete</a>
+            <a href="{% url 'artifact_list' %}" class="btn btn-ghost">Back to List</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

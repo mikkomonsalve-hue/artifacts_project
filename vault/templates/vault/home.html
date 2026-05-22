@@ -1,0 +1,59 @@
+{% extends "vault/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Artifact Vault</span>
+        <h1>Secure, organize, and discover your artifacts faster.</h1>
+        <p>Use a modern dashboard to track your collections, access logs, and manage artifacts with confidence.</p>
+        <div class="actions">
+            <a href="{% url 'artifact_list' %}" class="btn">Browse Artifacts</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'activity_logs' %}" class="btn btn-ghost">Activity Logs</a>
+            {% else %}
+                <a href="{% url 'signup' %}" class="btn btn-ghost">Create Account</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-figure">
+        <div class="hero-card">
+            <h2>Artifact Vault</h2>
+            <p class="text-muted">A single source of truth for all your artifact inventory, history, and status.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <strong>Organize</strong>
+                    <p>Save artifacts with custom categories and metadata.</p>
+                </div>
+                <div class="feature-card">
+                    <strong>Track</strong>
+                    <p>Review activity logs and changes over time.</p>
+                </div>
+                <div class="feature-card">
+                    <strong>Secure</strong>
+                    <p>Only authenticated users can access your vault.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if user.is_authenticated %}
+<section class="stats-grid">
+    <div class="stat-card">
+        <p class="eyebrow">Total Artifacts</p>
+        <p class="stat-number">{{ artifact_count }}</p>
+        <p class="text-muted">Artifacts currently saved in your vault.</p>
+    </div>
+    <div class="stat-card">
+        <p class="eyebrow">Activity Logs</p>
+        <p class="stat-number">{{ log_count }}</p>
+        <p class="text-muted">Recorded actions and changes to your vault.</p>
+    </div>
+    <div class="stat-card">
+        <p class="eyebrow">Latest Discovery</p>
+        <p class="stat-number">{{ latest_artifact.name|default:'No artifacts yet' }}</p>
+        <p class="text-muted">Most recently added artifact to your collection.</p>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

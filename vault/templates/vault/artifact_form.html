@@ -1,0 +1,34 @@
+{% extends "vault/base.html" %}
+{% block title %}Create Artifact{% endblock %}
+{% block content %}
+<section class="form-card">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Artifact Builder</p>
+            <h1 class="page-title">Create a new artifact</h1>
+            <p class="text-muted">Fill out the form below to add a new artifact to your vault.</p>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <label>Name</label>
+        <input type="text" name="name" required>
+        <label>Description</label>
+        <textarea name="description"></textarea>
+        <label>Origin</label>
+        <input type="text" name="origin">
+        <label>Discovered At</label>
+        <input type="date" name="discovered_at">
+        <label>Power</label>
+        <input type="number" name="power">
+        <label>Code</label>
+        <input type="text" name="code">
+        <label>Rarity</label>
+        <input type="text" name="rarity">
+        <button type="submit" class="btn">Save Artifact</button>
+    </form>
+    <div class="actions" style="margin-top:1rem;">
+        <a href="{% url 'artifact_list' %}" class="btn btn-ghost">← Back to Artifacts</a>
+    </div>
+</section>
+{% endblock %}

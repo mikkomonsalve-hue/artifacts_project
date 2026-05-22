@@ -1,0 +1,22 @@
+{% extends "vault/base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<section class="form-card">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Join the vault</p>
+            <h1 class="page-title">Create your account</h1>
+            <p class="text-muted">Register to save artifacts, track logs, and manage your collections securely.</p>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+    <div class="actions" style="margin-top:1rem; gap:0.5rem;">
+        <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+        <a href="{% url 'home' %}" class="btn btn-ghost">← Back to Home</a>
+    </div>
+</section>
+{% endblock %}

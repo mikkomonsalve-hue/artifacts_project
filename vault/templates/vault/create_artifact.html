@@ -1,0 +1,28 @@
+{% extends "vault/base.html" %}
+{% block title %}Create Artifact{% endblock %}
+{% block content %}
+<section class="form-card">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">New Artifact</p>
+            <h1 class="page-title">Capture a new discovery</h1>
+            <p class="text-muted">Add a new artifact with the details you want to track in your vault.</p>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <label>Name</label>
+        <input type="text" name="name" required>
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+        <label>Origin</label>
+        <input type="text" name="origin" required>
+        <label>Discovered At</label>
+        <input type="date" name="discovered_at" required>
+        <button type="submit" class="btn">Create Artifact</button>
+    </form>
+    <div class="actions" style="margin-top:1rem;">
+        <a href="{% url 'artifact_list' %}" class="btn btn-ghost">← Back to Artifacts</a>
+    </div>
+</section>
+{% endblock %}

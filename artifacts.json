@@ -1,0 +1,30 @@
+[
+    {
+        "name": "DAREN GAMUZARAN",
+        "description": "no",
+        "origin": "no",
+        "discovered_at": "2005-04-01",
+        "power": null,
+        "code": null,
+        "rarity": null
+    },
+    {
+        "name": "No Name",
+        "description": "none",
+        "origin": "none",
+        "discovered_at": "2000-04-01",
+        "power": null,
+        "code": null,
+        "rarity": null
+    },
+    {
+        "id": "019ecd5c-2432-48dc-bd34-ffa2b079dab0",
+        "name": "rhfshdf",
+        "description": "afsg",
+        "origin": "asfasa",
+        "discovered_at": "0443-03-12",
+        "power": 69,
+        "code": "QX7CN3",
+        "rarity": "Uncommon"
+    }
+]
